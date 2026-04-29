@@ -5,7 +5,7 @@ async function main() {
   process.env.LLM_PROVIDER = "mock";
 
   const result = await generateContentWorkflow({
-    productName: "InsightFlow",
+    productName: "Content Foundry",
     audience: "中小团队市场负责人",
     platform: "公众号",
     tone: "专业",
@@ -15,9 +15,9 @@ async function main() {
   });
 
   assert.equal(result.meta.provider, "mock");
-  assert.equal(result.intake.productName, "InsightFlow");
+  assert.equal(result.intake.productName, "Content Foundry");
   assert.equal(result.strategy.contentPillars.length, 3);
-  assert.match(result.article.headline, /InsightFlow/);
+  assert.match(result.article.headline, /Content Foundry/);
   assert.ok(result.article.body.length > 600);
   assert.equal(result.distribution.channels.length, 3);
   assert.equal(result.quality.score > 70, true);

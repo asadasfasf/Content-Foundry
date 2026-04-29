@@ -220,7 +220,7 @@ function composeLocalArticle(input, strategy) {
     body,
     seoKeywords: [
       `${input.productName}`,
-      "AI 内容生产 Agent",
+      "Content Foundry",
       `${input.goal}`
     ],
     visualIdeas

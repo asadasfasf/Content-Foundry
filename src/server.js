@@ -50,7 +50,7 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(port, () => {
-  console.log(`AI Content Agent running at http://localhost:${port}`);
+  console.log(`Content Foundry running at http://localhost:${port}`);
 });
 
 function resolvePublicPath(urlPath) {

@@ -6,7 +6,7 @@ const statusText = document.querySelector("#status-text");
 const template = document.querySelector("#result-template");
 
 const demoPayload = {
-  productName: "InsightFlow",
+  productName: "Content Foundry",
   audience: "中小团队市场负责人",
   platform: "公众号",
   tone: "专业、克制、有方法感",

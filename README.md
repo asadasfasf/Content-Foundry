@@ -1,6 +1,6 @@
-# AI 内容生产 Agent
+# Content Foundry（内容引擎）
 
-一个本地优先、可直接运行的内容生产 Agent 演示项目。它把内容工作流拆成四个阶段：
+一个本地优先、可直接运行的内容生产 Agent 演示项目。`Content Foundry（内容引擎）` 把内容工作流拆成四个阶段：
 
 - `Strategist Agent`：分析受众痛点、平台特性和传播角度
 - `Writer Agent`：生成标题、导语、正文和视觉建议
@@ -60,7 +60,7 @@ LLM_API_KEY=your_api_key_here
 
 ```json
 {
-  "productName": "InsightFlow",
+  "productName": "Content Foundry",
   "audience": "中小团队市场负责人",
   "platform": "公众号",
   "tone": "专业、克制、有方法感",
@@ -103,4 +103,4 @@ LLM_API_KEY=your_api_key_here
 
 用于申请或展示时，可以把这个项目描述为：
 
-> 我构建了一个面向内容运营场景的 AI 内容生产 Agent。系统会根据产品、受众、平台和目标，自动完成选题定位、长文生成、渠道拆分和发布前评估，形成一条标准化内容生产链。该工作流包含多阶段推理与多 Agent 协作，可以显著缩短内容准备时间，并提升内容表达的一致性和复用效率。
+> 我构建了一个名为 Content Foundry（内容引擎）的 AI 内容生产 Agent。系统会根据产品、受众、平台和目标，自动完成选题定位、长文生成、渠道拆分和发布前评估，形成一条标准化内容生产链。该工作流包含多阶段推理与多 Agent 协作，可以显著缩短内容准备时间，并提升内容表达的一致性和复用效率。

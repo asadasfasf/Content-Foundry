@@ -1,7 +1,7 @@
 {
-  "name": "ai-content-production-agent",
+  "name": "content-foundry",
   "version": "1.0.0",
-  "description": "A local-first AI content production agent for generating long-form and channel-ready marketing content.",
+  "description": "Content Foundry: a local-first AI content production agent for long-form and channel-ready marketing content.",
   "type": "module",
   "scripts": {
     "start": "node src/server.js",
