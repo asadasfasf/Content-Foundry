@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 内容生产 Agent</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <main class="shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Local-first Agent Workflow</p>
+          <h1>把选题、长文、分发和发布前自检，压成一条内容生产链</h1>
+          <p class="hero-text">
+            这个演示应用围绕“AI 内容生产 Agent”构建。你输入产品、受众、平台和目标，它会依次完成策略分析、长文生成、渠道拆分和质量评估。
+          </p>
+          <div class="hero-points">
+            <span>多阶段 Agent</span>
+            <span>本地可运行</span>
+            <span>可切 OpenAI-compatible 模型</span>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="panel-label">Workflow</div>
+          <ol class="timeline">
+            <li>Strategist Agent 定义角度与结构</li>
+            <li>Writer Agent 输出长文草稿</li>
+            <li>Repurpose Agent 拆分分发素材</li>
+            <li>Critic Agent 给出评分与修改建议</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form id="content-form" class="form-card">
+          <div class="section-head">
+            <h2>内容任务输入</h2>
+            <p>先把业务背景讲清楚，Agent 才能产出更像真实项目的内容。</p>
+          </div>
+
+          <div class="field-grid">
+            <label>
+              <span>产品 / 项目名</span>
+              <input name="productName" placeholder="例如：InsightFlow" required />
+            </label>
+            <label>
+              <span>目标受众</span>
+              <input name="audience" placeholder="例如：中小团队市场负责人" required />
+            </label>
+            <label>
+              <span>目标平台</span>
+              <select name="platform">
+                <option>公众号</option>
+                <option>小红书</option>
+                <option>抖音</option>
+                <option>B站</option>
+                <option>LinkedIn</option>
+              </select>
+            </label>
+            <label>
+              <span>语气风格</span>
+              <input name="tone" placeholder="例如：专业、克制、有方法感" />
+            </label>
+          </div>
+
+          <label>
+            <span>内容目标</span>
+            <textarea name="goal" rows="2" placeholder="例如：提升品牌认知并沉淀销售线索"></textarea>
+          </label>
+
+          <label>
+            <span>差异化卖点</span>
+            <textarea name="differentiators" rows="3" placeholder="例如：比传统代运营更快，比单点 AI 工具更完整"></textarea>
+          </label>
+
+          <label>
+            <span>参考资料 / 已知事实</span>
+            <textarea name="references" rows="3" placeholder="例如：已有 10 家客户试用，平均把内容准备时间缩短 60%"></textarea>
+          </label>
+
+          <label>
+            <span>约束条件</span>
+            <textarea name="constraints" rows="3" placeholder="例如：避免夸大承诺，避免使用绝对化措辞"></textarea>
+          </label>
+
+          <div class="action-row">
+            <button type="submit" id="submit-btn">生成内容工作流</button>
+            <button type="button" id="demo-btn" class="ghost">填入演示数据</button>
+          </div>
+        </form>
+
+        <section class="results-card">
+          <div class="section-head">
+            <h2>Agent 输出</h2>
+            <p id="status-text">提交后会在这里展示完整内容链。</p>
+          </div>
+          <div id="results" class="results empty">
+            <div class="empty-state">
+              <h3>先跑一次内容任务</h3>
+              <p>结果会包含策略定位、长文草稿、分发素材、质量评分和执行轨迹。</p>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <template id="result-template">
+      <article class="result-stack">
+        <section class="metric-bar">
+          <div>
+            <span class="metric-label">Provider</span>
+            <strong data-field="provider"></strong>
+          </div>
+          <div>
+            <span class="metric-label">Quality Score</span>
+            <strong data-field="score"></strong>
+          </div>
+          <div>
+            <span class="metric-label">Generated At</span>
+            <strong data-field="generatedAt"></strong>
+          </div>
+        </section>
+
+        <section class="result-grid">
+          <div class="card">
+            <h3>策略定位</h3>
+            <p data-field="positioning"></p>
+            <ul data-list="pillars"></ul>
+          </div>
+          <div class="card">
+            <h3>痛点与钩子</h3>
+            <ul data-list="painPoints"></ul>
+            <ul data-list="hooks"></ul>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3 data-field="headline"></h3>
+          <p class="lead" data-field="lead"></p>
+          <ul data-list="outline"></ul>
+          <div class="body-copy" data-field="body"></div>
+        </section>
+
+        <section class="result-grid">
+          <div class="card">
+            <h3>分发素材</h3>
+            <div data-list="channels"></div>
+          </div>
+          <div class="card">
+            <h3>发布前自检</h3>
+            <ul data-list="publishChecklist"></ul>
+            <p class="video-script-title">短视频口播</p>
+            <div class="mono-block" data-field="shortVideoScript"></div>
+          </div>
+        </section>
+
+        <section class="result-grid">
+          <div class="card">
+            <h3>评估建议</h3>
+            <ul data-list="strengths"></ul>
+            <ul data-list="risks"></ul>
+            <ul data-list="nextActions"></ul>
+          </div>
+          <div class="card">
+            <h3>Agent Trace</h3>
+            <div data-list="trace"></div>
+          </div>
+        </section>
+      </article>
+    </template>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
